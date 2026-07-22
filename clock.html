@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সুন্দর ডিজিটাল ঘড়ি</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .clock-container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border-radius: 30px;
+        padding: 40px;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        text-align: center;
+    }
+    .analog-clock {
+        width: 250px;
+        height: 250px;
+        border: 8px solid #fff;
+        border-radius: 50%;
+        position: relative;
+        margin: 0 auto 30px;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.1) 100%);
+    }
+    .hand {
+        position: absolute;
+        bottom: 50%;
+        left: 50%;
+        transform-origin: bottom;
+        border-radius: 10px;
+    }
+    .hour {
+        width: 6px;
+        height: 70px;
+        background: #fff;
+        margin-left: -3px;
+    }
+    .minute {
+        width: 4px;
+        height: 100px;
+        background: #ddd;
+        margin-left: -2px;
+    }
+    .second {
+        width: 2px;
+        height: 110px;
+        background: #ff4d4d;
+        margin-left: -1px;
+    }
+    .center-dot {
+        width: 14px;
+        height: 14px;
+        background: #ff4d4d;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+    }
+    .digital-clock {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 5px;
+        text-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+    .date {
+        font-size: 1.2rem;
+        color: #eee;
+        margin-top: 10px;
+    }
+    @media (max-width: 500px) {
+        .digital-clock { font-size: 2.5rem; }
+        .analog-clock { width: 200px; height: 200px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="clock-container">
+    <div class="analog-clock">
+        <div class="hand hour" id="hour"></div>
+        <div class="hand minute" id="minute"></div>
+        <div class="hand second" id="second"></div>
+        <div class="center-dot"></div>
+    </div>
+    
+    <div class="digital-clock" id="digital"></div>
+    <div class="date" id="date"></div>
+</div>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+        
+        // Analog Clock
+        const hours = now.getHours() % 12;
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+        
+        const hourDeg = (hours + minutes/60) * 30;
+        const minuteDeg = (minutes + seconds/60) * 6;
+        const secondDeg = seconds * 6;
+        
+        document.getElementById('hour').style.transform = `rotate(${hourDeg}deg)`;
+        document.getElementById('minute').style.transform = `rotate(${minuteDeg}deg)`;
+        document.getElementById('second').style.transform = `rotate(${secondDeg}deg)`;
+        
+        // Digital Clock
+        let h = now.getHours().toString().padStart(2, '0');
+        let m = now.getMinutes().toString().padStart(2, '0');
+        let s = now.getSeconds().toString().padStart(2, '0');
+        document.getElementById('digital').innerText = `${h}:${m}:${s}`;
+        
+        // Date in Bangla
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('date').innerText = now.toLocaleDateString('bn-BD', options);
+    }
+    
+    setInterval(updateClock, 1000);
+    updateClock(); // প্রথমবার লোড করার জন্য
+</script>
+
+</body>
+</html>
